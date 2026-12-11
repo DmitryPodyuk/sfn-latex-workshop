@@ -9,6 +9,7 @@
 \usepackage{lmodern}
 \usepackage{mathtools}
 \usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
 \usepackage{cancel} %für mathematische Ausdrücke durchzustreichen oder zu kürzen
 
 % ==========================================================
@@ -254,19 +255,45 @@
 	\Xi,\ \Pi,\ \Sigma,\ \Upsilon,\
 	\Phi,\ \Psi,\ \Omega
 	\]
+
+	% ==========================================================
+	\subsection{Weitere denkbare Symbole} 
+	% ==========================================================
+	\href{https://detexify.kirelabs.org/}{https://detexify.kirelabs.org/}
 	
 	% ==========================================================
-	\subsection{Klammern und Beträge}
+	\subsection{Klammern und Beträge} 
 	% ==========================================================
 	
-	Automatisch angepasste Klammergrößen:
+
+	\subsubsection{Automatische Groesse}
 	
-	\begin{equation}
-		f(x)=
-		\left(
-		\frac{x^2+1}{x-1}
-		\right)^2
-	\end{equation}
+	\[
+	\left( \frac{a+b}{c+d} \right)
+	\]
+	
+	\subsubsection{Manuelle Groesse}
+	
+	\[
+	\bigl( x \bigr)
+	\qquad
+	\Bigl( x \Bigr)
+	\qquad
+	\biggl( x \biggr)
+	\qquad
+	\Biggl( x \Biggr)
+	\]
+	
+	\subsubsection{Verschachtelte Klammern}
+	
+	\[
+	\Biggl[
+	\biggl(
+	\frac{a+b}{c+d}
+	\biggr)^2
+	+ x
+	\Biggr]
+	\]
 	
 	Betrag:
 	
@@ -369,7 +396,7 @@
 	\end{equation}
 
 	\begin{equation}
-		a+b-\cancelto{0}{b-b}=a
+		a+b-\cancelto{-2b}{b-b}=a
 	\end{equation}
 	
 	\begin{equation}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{scrartcl}
+
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+\usepackage{csquotes}
+
+% Reihenfolge beachten!
+\usepackage[hidelinks]{hyperref}
+\usepackage[ngerman]{cleveref}
+
+% Deutsche Bezeichnungen explizit festlegen
+\crefname{section}{Abschnitt}{Abschnitte}
+\Crefname{section}{Abschnitt}{Abschnitte}
+
+\crefname{figure}{Abbildung}{Abbildungen}
+\Crefname{figure}{Abbildung}{Abbildungen}
+
+\crefname{equation}{Gleichung}{Gleichungen}
+\Crefname{equation}{Gleichung}{Gleichungen}
+
+\begin{document}
+	
+	\section{Experimentelle Untersuchung}
+	\label{sec:experiment}
+	
+	Hier beschreiben wir den Versuchsaufbau.
+	
+	\begin{figure}[htbp]
+		\centering
+		
+		\fbox{\rule{0pt}{3cm}\rule{6cm}{0pt}}
+		
+		\caption{Schematischer Versuchsaufbau}
+		\label{fig:aufbau}
+	\end{figure}
+	
+	Die Schwingungsdauer wird beschrieben durch:
+	
+	\begin{equation}
+		T = 2\pi\sqrt{\frac{L}{g}}
+		\label{eq:pendel}
+	\end{equation}
+	
+	\section{Querverweise}
+	
+	\subsection{Standardbefehl ref}
+	
+	Siehe Abschnitt~\ref{sec:experiment}.
+	
+	\subsection{Befehl nameref}
+	
+	Siehe Abschnitt
+	\enquote{\nameref{sec:experiment}}.
+	
+	\subsection{Befehl cleveref}
+	
+	Siehe \cref{sec:experiment}.
+	
+	\Cref{fig:aufbau} zeigt den Aufbau.
+	
+	Die Berechnung erfolgt mit \cref{eq:pendel}.
+	
+	\subsection{Kombinierte Verwendung}
+	
+	Siehe \cref{sec:experiment}:
+	\enquote{\nameref{sec:experiment}}.
+	
+\end{document}

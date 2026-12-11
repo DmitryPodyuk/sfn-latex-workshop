@@ -1,17 +1,37 @@
 \documentclass{scrartcl}
 \usepackage[T1]{fontenc}
 \usepackage[ngerman]{babel}
-\usepackage{csquotes}
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage{csquotes} %https://ctan.project-creative.net/macros/latex/contrib/csquotes/csquotes.pdf
+\usepackage[backend=biber,style=authoryear]{biblatex} %https://satztexnik.com/tex-archive/macros/latex/contrib/biblatex/doc/biblatex.pdf
+
 \addbibresource{literatur.bib}
+\addbibresource{literatur_ext.bib} % es dürfen mehrere .bib-Dateien im Root-Verzeichnis kombiniert werden
+
 \usepackage[hidelinks]{hyperref}
 \begin{document}
 \section{Quellen korrekt nennen}
-\textcite{lamport1994} erklärt die
+\textcite[25]{lamport1994} erklärt die %Verwende \textcite, wenn du ausdrücklich auf den Autor eingehen möchtest.
 Dokumenterstellung mit LaTeX.
 Beim Umgang mit Messunsicherheiten sind
-Fachquellen wichtig \parencite{jcgm2008}.
+Fachquellen wichtig \parencite[25]{jcgm2008}. %Verwende \parencite, wenn die Quelle lediglich eine Aussage belegen soll, ohne dass der Autor im Satz genannt werden muss.
 Das Paket \enquote{siunitx} hilft beim
-Satz von Einheiten \parencite{siunitx_ctan}.
+Satz von Einheiten \smartcite[25]{siunitx_ctan}.
+
+\vspace{1cm}
+\noindent
+\textcite{lamport1994} erklärt die %Verwende \textcite, wenn du ausdrücklich auf den Autor eingehen möchtest.
+Dokumenterstellung mit LaTeX.
+Beim Umgang mit Messunsicherheiten sind
+Fachquellen wichtig \parencite{jcgm2008}. %Verwende \parencite, wenn die Quelle lediglich eine Aussage belegen soll, ohne dass der Autor im Satz genannt werden muss.
+Das Paket \enquote{siunitx} hilft beim
+Satz von Einheiten \footcite{siunitx_ctan}.
+Das Pendel wurde untersucht%
+\footnote{
+	Weitere Einzelheiten finden sich
+	bei \smartcite{beispiel-fachbuch}.
+}.
+
+
+\newpage
 \printbibliography[heading=bibintoc,title={Quellenverzeichnis}]
 \end{document}

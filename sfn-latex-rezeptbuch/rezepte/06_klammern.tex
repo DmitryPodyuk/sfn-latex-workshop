@@ -1,0 +1,50 @@
+
+\documentclass[11pt,a4paper]{scrartcl}
+
+\usepackage[ngerman]{babel}
+\usepackage{amsmath}
+
+\begin{document}
+	
+	\section{Klammergroessen in Gleichungen}
+	
+	\subsection{Automatische Groesse}
+	
+	\[
+	\left( \frac{a+b}{c+d} \right)
+	\]
+	
+	\subsection{Manuelle Groesse}
+	
+	\[
+	\bigl( x \bigr)
+	\qquad
+	\Bigl( x \Bigr)
+	\qquad
+	\biggl( x \biggr)
+	\qquad
+	\Biggl( x \Biggr)
+	\]
+	
+	\subsection{Verschachtelte Klammern}
+	
+	\[
+	\Biggl[
+	\biggl(
+	\frac{a+b}{c+d}
+	\biggr)^2
+	+ x
+	\Biggr]
+	\]
+	
+	\subsection{Fallunterscheidung}
+	
+	\[
+	f(x)=
+	\begin{cases}
+		x^2 & \text{fuer } x \ge 0 \\
+		-x  & \text{fuer } x < 0
+	\end{cases}
+	\]
+	
+\end{document}

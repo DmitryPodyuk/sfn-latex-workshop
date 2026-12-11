@@ -63,11 +63,10 @@ L=\sum_{i=1}^{n}T - \sum_{i=1}^{n}U
 \right]
 \end{equation}
 
-%TODO: Automatische Umbrüche bei Formeln % erledigt
 \subsection*{Automatische Umbrüche}
 \subsubsection*{mit 'dmath'}
 \begin{dmath} %dmath anstelle von equation
-	Q_0 =
+	Q_0 = 
 	-m_0 g l_0 \sin(\theta_0)
 	+m_1 g L_1 \cos(\theta_0)
 	-m_2 g L_2 \cos(\theta_0)
@@ -75,6 +74,10 @@ L=\sum_{i=1}^{n}T - \sum_{i=1}^{n}U
 	+D_1(\dot{\theta}_1-\dot{\theta}_0)
 	+D_2(\dot{\theta}_2-\dot{\theta}_0)
 	+M_{\mathrm{control}}
+\end{dmath}
+
+\begin{dmath} %dmath anstelle von equation
+	Q_0 = \sqrt[7]{\frac{1}{\sqrt{\sin \alpha}}}
 \end{dmath}
 
 \subsubsection*{Umbrüche im Text mit 'allowbreak'}
@@ -205,6 +208,36 @@ Hier erscheinen Beschreibungen bzw. Kommentare zum unten stehenden System der Gl
 	&\quad + D_2 \dot{\theta_0}\nonumber
 \end{align}
 
+
+\begin{align*}
+	\intertext{Drehmomente für jede Achse unter Berücksichtigung
+		der Reibungskräfte $D_i$ (Dämpfung) und des von außen
+		aufgebrachten Steuerdrehmoments $MControl$ (im Fall von $Q_0$).
+		Der Index $i$ bezeichnet die Nummer der Achse, wobei $i=0$
+		der zentralen Achse entspricht:}
+	Q_0  = 
+	&\quad - m_0 g l_0  \sin (\theta_0)\\
+	&\quad + m_1 g L_1  \cos (\theta_0)\\
+	&\quad - m_2 g L_2  \cos (\theta_0)\\
+	&\quad - D_0 \dot{\theta_0}\\
+	&\quad + D_1 \dot{\theta_1}\\
+	&\quad - D_1 \dot{\theta_0}\\
+	&\quad + D_2 \dot{\theta_2}\\
+	&\quad - D_2 \dot{\theta_0}\\
+	&\quad + L_1\\
+	&\quad + MControl\\
+	\\
+	Q_1 =\\
+	&\quad - m_1 g l_1 \sin (\theta_1)\\
+	&\quad - D_1 \dot{\theta_1}\\
+	&\quad + D_1 \dot{\theta_0}\\
+	\\
+	Q_2 =\\
+	&\quad - m_2 g l_2 \sin (\theta_2)\\
+	&\quad - D_2 \dot{\theta_2}\\
+	&\quad + D_2 \dot{\theta_0}
+\end{align*}
+
 \begin{align}
 	a &= b + c \\
 	\intertext{Nach Einsetzen der Werte erhalten wir:}
@@ -215,12 +248,12 @@ Hier erscheinen Beschreibungen bzw. Kommentare zum unten stehenden System der Gl
 
 
 Text innerhalb einer Gleichung:
-\begin{align}
+\begin{align*}
 	F &= m \cdot a
 	&& \text{(Newton)} \\
 	E &= m \cdot c^2
 	&& \text{(Einstein)}
-\end{align}
+\end{align*}
 
 
 \begin{equation}

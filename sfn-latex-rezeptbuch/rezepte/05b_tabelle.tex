@@ -1,0 +1,82 @@
+
+\documentclass[11pt,a4paper]{scrartcl}
+
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{pgfmath}
+
+% =======================================
+% Variante 1: Ampellogik
+% =======================================
+\newcommand{\Ampel}[1]{%
+	\ifdim#1pt<50pt
+	\cellcolor{red!25}%
+	\else
+	\ifdim#1pt<80pt
+	\cellcolor{yellow!30}%
+	\else
+	\cellcolor{green!25}%
+	\fi
+	\fi
+	#1%
+}
+
+% =======================================
+% Variante 2: Kontinuierliche Farbskala
+% Wertebereich: 0 bis 100
+% =======================================
+\newcommand{\Farbskala}[1]{%
+	\pgfmathtruncatemacro{\intensitaet}{%
+		round(5+35*max(0,min(100,#1))/100)
+	}%
+	\edef\applycolor{%
+		\noexpand\cellcolor{blue!\intensitaet!white}%
+	}%
+	\applycolor #1%
+}
+
+\begin{document}
+	
+	\section{Bedingte Formatierung}
+	
+	\subsection{Ampellogik}
+	
+	\begin{table}[htbp]
+		\centering
+		
+		\begin{tabular}{lr}
+			\toprule
+			Messung & Ergebnis \\
+			\midrule
+			A & \Ampel{25} \\
+			B & \Ampel{65} \\
+			C & \Ampel{90} \\
+			D & \Ampel{49.5} \\
+			\bottomrule
+		\end{tabular}
+		
+		\caption{Regelbasierte Zellformatierung}
+	\end{table}
+	
+	\subsection{Kontinuierliche Farbskala}
+	
+	\begin{table}[htbp]
+		\centering
+		
+		\begin{tabular}{lr}
+			\toprule
+			Messung & Ergebnis \\
+			\midrule
+			A & \Farbskala{10} \\
+			B & \Farbskala{45} \\
+			C & \Farbskala{80} \\
+			D & \Farbskala{100} \\
+			\bottomrule
+		\end{tabular}
+		
+		\caption{Farbintensität abhängig vom Messwert}
+	\end{table}
+	
+\end{document}

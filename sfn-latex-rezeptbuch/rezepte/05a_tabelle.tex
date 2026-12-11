@@ -1,0 +1,68 @@
+
+\documentclass[11pt,a4paper]{scrreprt}
+
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+
+\usepackage{pdflscape} %ermögliche einzelne Seiten im Querformat (Landscape) darstellen
+\usepackage{booktabs}
+\usepackage{caption}
+
+\begin{document}
+	
+	\chapter{Experimentelle Untersuchung}
+	
+	Diese Seite ist im normalen Hochformat.
+	
+	% =====================================
+	% Eine Seite im Querformat
+	% =====================================
+	
+	\begin{landscape}
+		
+		\section*{Auswertung der Messdaten}
+		
+		Die folgende Tabelle zeigt die Ergebnisse
+		unserer experimentellen Untersuchung.
+		
+		\begin{center}
+			
+			\captionof{table}{Ergebnisse der Messreihe}
+			\label{tab:messwerte}
+			
+			\medskip
+			
+			\begin{tabular}{lrrrrrr}
+				\toprule
+				Messung &
+				Zeit (s) &
+				Weg (m) &
+				Geschw. (m/s) &
+				Kraft (N) &
+				Energie (J) &
+				Fehler (\%) \\
+				\midrule
+				1 & 1.2 & 2.4 & 2.0 & 5.3 & 12.7 & 1.2 \\
+				2 & 1.5 & 3.1 & 2.1 & 5.5 & 14.2 & 1.5 \\
+				3 & 1.8 & 3.9 & 2.2 & 5.7 & 16.8 & 1.8 \\
+				4 & 2.1 & 4.8 & 2.3 & 5.9 & 19.3 & 2.0 \\
+				\bottomrule
+			\end{tabular}
+			
+		\end{center}
+		
+	\end{landscape}
+	
+	% =====================================
+	% Wieder Hochformat
+	% =====================================
+	
+	\chapter{Diskussion}
+	
+	Hier wird die Forschungsarbeit wieder
+	im normalen Hochformat fortgesetzt.
+	
+	Die Ergebnisse stehen in
+	Tabelle~\ref{tab:messwerte}.
+	
+\end{document}
